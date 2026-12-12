@@ -76,31 +76,6 @@ function Panels({ panels }: { panels: Panel[] }) {
   )
 }
 
-export type Row = { image?: string; label: string; text?: string; value: string }
-
-/** A titled list for the inside of a panel. */
-export function PanelList({ title, rows, note }: { title: string; rows: Row[]; note?: string }) {
-  return (
-    <div className="flex h-full flex-col">
-      <h3 className="text-3xl font-semibold">{title}</h3>
-      <ul className="mt-5 flex min-h-0 flex-1 flex-col divide-y divide-border rounded-2xl bg-white px-5">
-        {rows.map((r) => (
-          <li key={r.label} className="flex flex-1 items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element -- local icon */}
-            {r.image && <img src={r.image} alt="" className="size-10 rounded-xl" />}
-            <span className="min-w-0 flex-1">
-              <span className="block font-medium">{r.label}</span>
-              {r.text && <span className="block text-sm text-muted">{r.text}</span>}
-            </span>
-            <span className="shrink-0 text-lg font-medium tabular-nums">{r.value}</span>
-          </li>
-        ))}
-      </ul>
-      {note && <p className="mt-4 text-sm">{note}</p>}
-    </div>
-  )
-}
-
 export function PanelText({ title, children, note }: { title: string; children: React.ReactNode; note?: string }) {
   return (
     <div className="flex h-full flex-col justify-between gap-6">
