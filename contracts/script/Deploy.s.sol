@@ -55,8 +55,7 @@ contract Deploy is Script {
         0xB1987CAD1682841b4b641d50E520777eC5Ab5542,
         0xEAF57753BC382E0324a1D43F72E7027705a2273E
     ];
-    string[4] names =
-        ["Punnet test NVIDIA", "Punnet test Apple", "Punnet test Alphabet", "Punnet test Meta"];
+    string[4] names = ["Punnet test NVIDIA", "Punnet test Apple", "Punnet test Alphabet", "Punnet test Meta"];
 
     struct Deployment {
         address usdc;

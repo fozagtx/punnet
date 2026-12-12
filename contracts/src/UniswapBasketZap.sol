@@ -35,8 +35,9 @@ contract UniswapBasketZap is BasketZap {
     constructor(BasketToken basket_, IERC20 usdc_, address router_) BasketZap(basket_, usdc_, router_) {}
 
     function _buy(address stock, uint256 amountOut, uint256 maxIn) internal override returns (uint256) {
-        return ISwapRouter02(router).exactOutputSingle(
-            ISwapRouter02.ExactOutputSingleParams(address(usdc), stock, FEE, address(this), amountOut, maxIn, 0)
-        );
+        return ISwapRouter02(router)
+            .exactOutputSingle(
+                ISwapRouter02.ExactOutputSingleParams(address(usdc), stock, FEE, address(this), amountOut, maxIn, 0)
+            );
     }
 }

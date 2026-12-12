@@ -42,7 +42,7 @@ function FaucetRow({ token }: { token: Token }) {
         <div className="min-w-0 flex-1">
           <p className="font-medium">{token.name}</p>
           <p className="text-sm text-muted tabular-nums">
-            {balance !== undefined ? `You have ${formatAmount(balance, token.decimals)} ${token.symbol}` : reads.isError ? "Can't be read right now" : "Loading"}
+            {balance !== undefined ? `You have ${formatAmount(balance, token.decimals, token.decimals === 6 ? 2 : 4)} ${token.symbol}` : reads.isError ? "Can't be read right now" : "Loading"}
           </p>
         </div>
         <Button

@@ -30,12 +30,14 @@ export function ActionGate({ reason, children }: { reason: string; children: Rea
   }
   return (
     <WalletGate reason={reason}>
-      {paused.length > 0 && (
-        <Notice title={`${paused.join(", ")} ${paused.length > 1 ? "are" : "is"} paused`} className="mb-4">
-          Minting and redeeming wait until every stock in the basket can move again. Your tokens stay yours.
-        </Notice>
-      )}
-      {children}
+      <div>
+        {paused.length > 0 && (
+          <Notice title={`${paused.join(", ")} ${paused.length > 1 ? "are" : "is"} paused`} className="mb-4">
+            Minting and redeeming wait until every stock in the basket can move again. Your tokens stay yours.
+          </Notice>
+        )}
+        {children}
+      </div>
     </WalletGate>
   )
 }

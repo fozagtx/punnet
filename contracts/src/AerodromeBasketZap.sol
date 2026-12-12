@@ -26,10 +26,11 @@ contract AerodromeBasketZap is BasketZap {
 
     function _buy(address stock, uint256 amountOut, uint256 maxIn) internal override returns (uint256) {
         // The zap already checked the caller's deadline.
-        return ISlipstreamRouter(router).exactOutputSingle(
-            ISlipstreamRouter.ExactOutputSingleParams(
-                address(usdc), stock, TICK_SPACING, address(this), block.timestamp, amountOut, maxIn, 0
-            )
-        );
+        return ISlipstreamRouter(router)
+            .exactOutputSingle(
+                ISlipstreamRouter.ExactOutputSingleParams(
+                    address(usdc), stock, TICK_SPACING, address(this), block.timestamp, amountOut, maxIn, 0
+                )
+            );
     }
 }

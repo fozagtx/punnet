@@ -75,7 +75,7 @@ export function useTransaction() {
       }
       setState({ status: "done", hash: hash! })
     } catch (error) {
-      console.error(error)
+      console.warn(error)
       setState({ status: "failed", message: txErrorMessage(error), hash })
     } finally {
       void queryClient.invalidateQueries()

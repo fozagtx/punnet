@@ -38,5 +38,11 @@ export function formatAmount(value: bigint, decimals: number, places = 4): strin
   return BigInt(whole).toLocaleString("en-US") + (cut && `.${cut}`)
 }
 
+/** USDC (6 decimals) with cents always shown, cut to the cent. */
+export function formatUsdc(value: bigint): string {
+  if (value > 0n && value < 10_000n) return "<0.01"
+  return `${(value / 1_000_000n).toLocaleString("en-US")}.${((value / 10_000n) % 100n).toString().padStart(2, "0")}`
+}
+
 export const addSlippage = (amount: bigint) => (amount * 101n) / 100n
 export const takeSlippage = (amount: bigint) => (amount * 99n) / 100n

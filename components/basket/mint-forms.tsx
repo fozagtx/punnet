@@ -6,7 +6,7 @@ import { baseSepolia } from "wagmi/chains"
 
 import { ActionForm, Row } from "@/components/basket/action-form"
 import { NotEnough } from "@/components/basket/faucet-link"
-import { addSlippage, formatAmount, mintAmounts, parseAmount } from "@/lib/basket-math"
+import { addSlippage, formatAmount, formatUsdc, mintAmounts, parseAmount } from "@/lib/basket-math"
 import { basketAbi, quoterAbi, testTokens, UNISWAP, UNITS, zapAbi, type Deployment } from "@/lib/contracts"
 import { useBalances } from "@/lib/use-basket"
 import { useTransaction } from "@/lib/use-transaction"
@@ -40,7 +40,7 @@ export function MintWithUsdc({ contracts }: { contracts: Deployment }) {
   const problem = !shares
     ? "Enter how many baskets you want."
     : quotes.isError
-      ? "No price for that amount. Try a smaller one."
+      ? "No price right now. The amount may be too big, or a stock may be paused."
       : !max || !balances.data
         ? balances.isError
           ? "Your balance can't be read right now."
@@ -55,7 +55,7 @@ export function MintWithUsdc({ contracts }: { contracts: Deployment }) {
       unit="PUNNET"
       text={text}
       onText={setText}
-      available={balances.data && `${formatAmount(balances.data.usdc, 6, 2)} tUSDC`}
+      available={balances.data && `${formatUsdc(balances.data.usdc)} tUSDC`}
       problem={problem}
       action="Mint with USDC"
       busy={busy}
@@ -75,8 +75,8 @@ export function MintWithUsdc({ contracts }: { contracts: Deployment }) {
         })
       }
     >
-      <Row label="Cost now">{cost ? `${formatAmount(cost, 6, 2)} tUSDC` : "-"}</Row>
-      <Row label="Most you can pay">{max ? `${formatAmount(max, 6, 2)} tUSDC` : "-"}</Row>
+      <Row label="Cost now">{cost ? `${formatUsdc(cost)} tUSDC` : "-"}</Row>
+      <Row label="Most you can pay">{max ? `${formatUsdc(max)} tUSDC` : "-"}</Row>
       <p className="pt-3 text-sm text-muted">The stocks are bought from the test pools. USDC that isn&apos;t spent comes straight back.</p>
     </ActionForm>
   )

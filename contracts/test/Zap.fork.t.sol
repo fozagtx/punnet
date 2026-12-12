@@ -118,9 +118,10 @@ contract UniswapZapForkTest is ZapChecks, Deploy {
         deal(address(usdc), alice, 10_006_000);
         vm.startPrank(alice);
         usdc.approve(ROUTER, 10_006_000);
-        uint256 out = ISwapRouter02(ROUTER).exactInputSingle(
-            ISwapRouter02.ExactInputSingleParams(address(usdc), d.basket, FEE, alice, 10_006_000, 0, 0)
-        );
+        uint256 out = ISwapRouter02(ROUTER)
+            .exactInputSingle(
+                ISwapRouter02.ExactInputSingleParams(address(usdc), d.basket, FEE, alice, 10_006_000, 0, 0)
+            );
         assertApproxEqRel(out, 1e18, 0.001e18); // 0.05% fee plus a tiny price move
     }
 }

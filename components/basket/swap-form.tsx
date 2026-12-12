@@ -7,7 +7,7 @@ import { baseSepolia } from "wagmi/chains"
 
 import { ActionForm, Row } from "@/components/basket/action-form"
 import { NotEnough } from "@/components/basket/faucet-link"
-import { formatAmount, parseAmount, takeSlippage } from "@/lib/basket-math"
+import { formatAmount, formatUsdc, parseAmount, takeSlippage } from "@/lib/basket-math"
 import { quoterAbi, routerAbi, UNISWAP, type Deployment } from "@/lib/contracts"
 import { useBalances } from "@/lib/use-basket"
 import { useTransaction } from "@/lib/use-transaction"
@@ -15,8 +15,8 @@ import { useTransaction } from "@/lib/use-transaction"
 /** Buy or sell basket tokens in their own test pool. Nothing is minted or redeemed. */
 export function SwapForm({ contracts, side }: { contracts: Deployment; side: "buy" | "sell" }) {
   const buying = side === "buy"
-  const basket = { address: contracts.basket, symbol: "PUNNET", decimals: 18, places: 4 }
-  const usdc = { address: contracts.usdc, symbol: "tUSDC", decimals: 6, places: 2 }
+  const basket = { address: contracts.basket, symbol: "PUNNET", decimals: 18, format: (v: bigint) => formatAmount(v, 18) }
+  const usdc = { address: contracts.usdc, symbol: "tUSDC", decimals: 6, format: formatUsdc }
   const [from, to] = buying ? [usdc, basket] : [basket, usdc]
 
   const [text, setText] = useState(buying ? "10" : "")
@@ -58,7 +58,7 @@ export function SwapForm({ contracts, side }: { contracts: Deployment; side: "bu
       text={text}
       onText={setText}
       onMax={held ? () => setText(formatUnits(held, from.decimals)) : undefined}
-      available={held !== undefined ? formatAmount(held, from.decimals, from.places) : undefined}
+      available={held !== undefined ? from.format(held) : undefined}
       problem={problem}
       action={buying ? "Buy from the pool" : "Sell to the pool"}
       busy={busy}
@@ -78,8 +78,8 @@ export function SwapForm({ contracts, side }: { contracts: Deployment; side: "bu
         })
       }
     >
-      <Row label="You get about">{out ? `${formatAmount(out, to.decimals, to.places)} ${to.symbol}` : "-"}</Row>
-      <Row label="You get at least">{least ? `${formatAmount(least, to.decimals, to.places)} ${to.symbol}` : "-"}</Row>
+      <Row label="You get about">{out ? `${to.format(out)} ${to.symbol}` : "-"}</Row>
+      <Row label="You get at least">{least ? `${to.format(least)} ${to.symbol}` : "-"}</Row>
     </ActionForm>
   )
 }

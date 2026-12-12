@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 
-import { basketPoolPriceUsd, basketValueUsd, formatAmount, mintAmounts, parseAmount, redeemAmounts } from "./basket-math"
+import { basketPoolPriceUsd, basketValueUsd, formatAmount, formatUsdc, mintAmounts, parseAmount, redeemAmounts } from "./basket-math"
 
 const units = [1_950_000, 736_000]
 
@@ -33,4 +33,7 @@ test("shown amounts are cut, not rounded up", () => {
   expect(formatAmount(1_234_000_000n, 6)).toBe("1,234")
   expect(formatAmount(1n, 18)).toBe("<0.0001")
   expect(formatAmount(0n, 18)).toBe("0")
+  expect(formatUsdc(10_000_000n)).toBe("10.00")
+  expect(formatUsdc(1_234_059_999n)).toBe("1,234.05")
+  expect(formatUsdc(1n)).toBe("<0.01")
 })

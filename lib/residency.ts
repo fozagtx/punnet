@@ -2,7 +2,9 @@
 
 import { useSyncExternalStore } from "react"
 
-const KEY = "punnet:not-a-us-person"
+import { APP_NAME } from "@/components/app-shell/nav-items"
+
+const KEY = `${APP_NAME.toLowerCase()}:not-a-us-person`
 const listeners = new Set<() => void>()
 let confirmedInMemory = false // still works when storage is blocked
 
