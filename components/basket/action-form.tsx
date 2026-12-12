@@ -3,6 +3,7 @@
 import { ArrowUpRight, LoaderCircle } from "lucide-react"
 import { useId } from "react"
 
+import { Cheer } from "@/components/fx/cheer"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -43,6 +44,7 @@ export function TxStatus({ state, done }: { state: TxState; done: string }) {
       )}
       {state.status === "done" && (
         <div>
+          <Cheer />
           <p className="font-medium text-green">{done}</p>
           <TxLink hash={state.hash} />
         </div>

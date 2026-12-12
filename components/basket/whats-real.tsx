@@ -5,7 +5,7 @@ import { contracts, explorer, testTokens } from "@/lib/contracts"
 const links = contracts
   ? [
       { label: "Basket token", address: contracts.basket },
-      { label: "Mint with USDC", address: contracts.zap },
+      { label: "Buy with USDC", address: contracts.zap },
       { label: "Basket pool", address: contracts.basketPool },
       ...testTokens.map((t) => ({ label: t.name, address: t.address })),
     ]
@@ -20,7 +20,7 @@ export function WhatsReal() {
           <h3 className="font-medium">Real</h3>
           <ul className="mt-2 space-y-2 text-[15px] text-muted">
             <li>Stock prices, read live from Aerodrome and Chainlink on Base mainnet.</li>
-            <li>The basket contract. Mint, redeem and trade all run on chain.</li>
+            <li>The basket contract. Buying, swapping back and trading all run on chain.</li>
           </ul>
         </div>
         <div>

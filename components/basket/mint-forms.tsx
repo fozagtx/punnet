@@ -57,13 +57,13 @@ export function MintWithUsdc({ contracts }: { contracts: Deployment }) {
       onText={setText}
       available={balances.data && `${formatUsdc(balances.data.usdc)} tUSDC`}
       problem={problem}
-      action="Mint with USDC"
+      action="Buy with USDC"
       busy={busy}
       state={state}
-      done="Minted. The basket tokens are in your wallet."
+      done="Done. The basket tokens are in your wallet."
       onSubmit={() =>
         run({
-          label: "Mint",
+          label: "Buy",
           spender: contracts.zap,
           approvals: [{ token: contracts.usdc, symbol: "tUSDC", amount: max! }],
           call: () => ({
@@ -109,13 +109,13 @@ export function MintInKind({ contracts }: { contracts: Deployment }) {
       text={text}
       onText={setText}
       problem={problem}
-      action="Mint with your stocks"
+      action="Swap your stocks for a token"
       busy={busy}
       state={state}
-      done="Minted. The basket tokens are in your wallet."
+      done="Done. The basket tokens are in your wallet."
       onSubmit={() =>
         run({
-          label: "Mint",
+          label: "Buy",
           spender: contracts.basket,
           approvals: stocks.map((s, i) => ({ token: s.address, symbol: s.symbol, amount: amounts![i] })),
           call: () => ({ address: contracts.basket, abi: basketAbi, functionName: "mintInKind", args: [shares!, address!] }),

@@ -4,6 +4,7 @@ import { MarketTable } from "@/components/app-shell/market-table"
 import { StockNewsList } from "@/components/app-shell/stock-news"
 import { BasketValue } from "@/components/basket/basket-value"
 import { YourBasket } from "@/components/basket/your-basket"
+import { GetStarted } from "@/components/onboarding/get-started"
 import { WalletCard } from "@/components/wallet/wallet-card"
 import { getQuotes } from "@/lib/stocks"
 import { getStockNews } from "@/lib/stocks-api"
@@ -15,6 +16,7 @@ export default async function Dashboard() {
   return (
     <>
       <h1 className="text-5xl font-semibold sm:text-6xl">Your basket</h1>
+      <GetStarted />
       <section aria-label="Value of one basket" className="mt-10">
         <BasketValue quotes={quotes} />
       </section>

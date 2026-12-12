@@ -12,18 +12,18 @@ type Tab = { value: string; label: string; about: string; form: React.ComponentT
 const mintTabs: Tab[] = [
   { value: "usdc", label: "With USDC", about: "The exact stocks are bought for you and turned into basket tokens, in one transaction.", form: MintWithUsdc },
   { value: "stocks", label: "With stocks", about: "Put in the four stocks yourself. This uses no pool and no price.", form: MintInKind },
-  { value: "buy", label: "Buy", about: "Buy basket tokens that already exist. The pool sets the price.", form: ({ contracts }) => <SwapForm contracts={contracts} side="buy" /> },
+  { value: "buy", label: "From the pool", about: "Buy basket tokens that already exist. The pool sets the price.", form: ({ contracts }) => <SwapForm contracts={contracts} side="buy" /> },
 ]
 
 const redeemTabs: Tab[] = [
   { value: "stocks", label: "For stocks", about: "Hand basket tokens back and receive the stocks inside.", form: RedeemForm },
-  { value: "sell", label: "Sell", about: "Sell basket tokens to the pool for test USDC. The pool sets the price.", form: ({ contracts }) => <SwapForm contracts={contracts} side="sell" /> },
+  { value: "sell", label: "For dollars", about: "Sell basket tokens to the pool for test USDC. The pool sets the price.", form: ({ contracts }) => <SwapForm contracts={contracts} side="sell" /> },
 ]
 
 export function ActionTabs({ kind }: { kind: "mint" | "redeem" }) {
   const tabs = kind === "mint" ? mintTabs : redeemTabs
   return (
-    <ActionGate reason={kind === "mint" ? "Sign in to mint basket tokens." : "Sign in to redeem basket tokens."}>
+    <ActionGate reason={kind === "mint" ? "Sign in to buy a basket token." : "Sign in to swap your basket tokens back."}>
       {contracts && (
         <Tabs defaultValue={tabs[0].value}>
           <TabsList className="w-full">

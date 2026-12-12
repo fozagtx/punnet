@@ -21,7 +21,7 @@ export function YourBasket({ quotes }: { quotes: Quote[] | null }) {
     return (
       <>
         <p className="font-medium">No basket tokens yet</p>
-        <p className="mt-1 text-[15px] text-muted">The basket contract isn&apos;t on Base Sepolia yet. Minting opens when it is.</p>
+        <p className="mt-1 text-[15px] text-muted">The basket contract isn&apos;t on Base Sepolia yet. Buying opens when it is.</p>
       </>
     )
   }
@@ -44,11 +44,11 @@ export function YourBasket({ quotes }: { quotes: Quote[] | null }) {
       </dl>
       <div className="mt-4 flex flex-wrap gap-2">
         <Link href="/app/mint" className={buttonVariants()}>
-          Mint
+          Buy
         </Link>
         {data.basket > 0n && (
           <Link href="/app/redeem" className={buttonVariants({ variant: "neutral" })}>
-            Redeem
+            Swap back
           </Link>
         )}
       </div>

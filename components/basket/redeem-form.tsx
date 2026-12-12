@@ -41,13 +41,13 @@ export function RedeemForm({ contracts }: { contracts: Deployment }) {
       onMax={held ? () => setText(formatUnits(held, 18)) : undefined}
       available={held !== undefined ? formatAmount(held, 18) : undefined}
       problem={problem}
-      action="Redeem for stocks"
+      action="Swap for stocks"
       busy={busy}
       state={state}
-      done="Redeemed. The stocks are in your wallet."
+      done="Done. The stocks are in your wallet."
       onSubmit={() =>
         run({
-          label: "Redeem",
+          label: "Swap",
           call: () => ({ address: contracts.basket, abi: basketAbi, functionName: "redeemInKind", args: [shares!, address!] }),
         })
       }
