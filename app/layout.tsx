@@ -8,7 +8,7 @@ import "./globals.css"
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] })
 const funnel = Funnel_Display({ variable: "--font-funnel", subsets: ["latin"], weight: "600" })
 
-export const metadata: Metadata = { title: "Punnet: four stocks, one token", description: "A small index fund in your crypto wallet: NVIDIA, Apple, Alphabet and Meta in one token." }
+export const metadata: Metadata = { title: "Punnet: buy multiple stocks with one token", description: "A small index fund in your crypto wallet: put in $10 and it automatically buys about $2.50 each of NVIDIA, Apple, Alphabet and Meta." }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
