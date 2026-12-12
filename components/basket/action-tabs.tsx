@@ -23,7 +23,7 @@ const redeemTabs: Tab[] = [
 export function ActionTabs({ kind }: { kind: "mint" | "redeem" }) {
   const tabs = kind === "mint" ? mintTabs : redeemTabs
   return (
-    <ActionGate reason={kind === "mint" ? "Connect a wallet to mint basket tokens." : "Connect a wallet to redeem basket tokens."}>
+    <ActionGate reason={kind === "mint" ? "Sign in to mint basket tokens." : "Sign in to redeem basket tokens."}>
       {contracts && (
         <Tabs defaultValue={tabs[0].value}>
           <TabsList className="w-full">

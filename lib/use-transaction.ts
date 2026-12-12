@@ -3,14 +3,13 @@
 import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import type { Abi, Address, Hash } from "viem"
-import { useAccount, usePublicClient, useWriteContract } from "wagmi"
+import { useAccount, usePublicClient } from "wagmi"
 import { baseSepolia } from "wagmi/chains"
 
 import { dataSuffix } from "@/lib/builder-code"
 import { tokenAbi } from "@/lib/contracts"
 import { txErrorMessage } from "@/lib/tx-error"
-
-type Call = { address: Address; abi: Abi | readonly unknown[]; functionName: string; args?: readonly unknown[] }
+import { useSendCall, type Call } from "@/lib/use-send-call"
 
 export type Approval = { token: Address; symbol: string; amount: bigint }
 
@@ -28,7 +27,7 @@ export function useTransaction() {
   const [state, setState] = useState<TxState>({ status: "idle" })
   const { address } = useAccount()
   const client = usePublicClient({ chainId: baseSepolia.id })
-  const { writeContractAsync } = useWriteContract()
+  const { send } = useSendCall(dataSuffix)
   const queryClient = useQueryClient()
 
   async function run(action: { label: string; call: () => Call; spender?: Address; approvals?: Approval[] }) {
@@ -65,7 +64,7 @@ export function useTransaction() {
             await wait(1500)
           }
         }
-        hash = await writeContractAsync({ ...call, abi: call.abi as Abi, chainId: baseSepolia.id, dataSuffix })
+        hash = await send(call)
         setState({ status: "pending", ...progress })
         const receipt = await client.waitForTransactionReceipt({ hash })
         if (receipt.status === "reverted") {

@@ -65,7 +65,7 @@ function FaucetRow({ token }: { token: Token }) {
 
 export function FaucetList() {
   return (
-    <ActionGate reason="Connect a wallet to get test tokens.">
+    <ActionGate reason="Sign in to get test tokens.">
       <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
         {testTokens.map((t) => (
           <FaucetRow key={t.address} token={t} />

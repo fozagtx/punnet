@@ -68,7 +68,7 @@ export default async function Page() {
             </BentoCard>
             <BentoCard title="The one catch" body="The company behind a stock token can freeze it. If that happens, you can't swap for the stocks until it is unfrozen." />
             <BentoCard title="Built with" className="lg:col-span-2">
-              <StackedLogos pairs={[["Base", "ConnectKit"], ["Chainlink", "viem"], ["Uniswap", "OpenZeppelin"], ["Aerodrome", "Foundry"]]} />
+              <StackedLogos pairs={[["Base", "Privy"], ["Chainlink", "viem"], ["Uniswap", "OpenZeppelin"], ["Aerodrome", "Foundry"]]} />
             </BentoCard>
           </Bento>
         </Section>

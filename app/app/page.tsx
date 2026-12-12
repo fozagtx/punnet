@@ -19,7 +19,7 @@ export default async function Dashboard() {
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[380px_1fr]">
         <section aria-labelledby="holdings">
           <h2 id="holdings" className="mb-3 text-xl font-semibold tracking-tight">Your wallet</h2>
-          <WalletCard reason="Connect a wallet to see your basket tokens and the stocks behind them.">
+          <WalletCard reason="Sign in to see your basket tokens and the stocks behind them.">
             <YourBasket quotes={quotes} />
           </WalletCard>
         </section>
