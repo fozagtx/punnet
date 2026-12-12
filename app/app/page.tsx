@@ -1,15 +1,17 @@
 import type { Metadata } from "next"
 
 import { MarketTable } from "@/components/app-shell/market-table"
+import { StockNewsList } from "@/components/app-shell/stock-news"
 import { BasketValue } from "@/components/basket/basket-value"
 import { YourBasket } from "@/components/basket/your-basket"
 import { WalletCard } from "@/components/wallet/wallet-card"
 import { getQuotes } from "@/lib/stocks"
+import { getStockNews } from "@/lib/stocks-api"
 
 export const metadata: Metadata = { title: "Dashboard | Punnet" }
 
 export default async function Dashboard() {
-  const quotes = await getQuotes()
+  const [quotes, news] = await Promise.all([getQuotes(), getStockNews()])
   return (
     <>
       <h1 className="text-5xl font-semibold sm:text-6xl">Your basket</h1>
@@ -26,6 +28,8 @@ export default async function Dashboard() {
         <section aria-labelledby="inside">
           <h2 id="inside" className="mb-3 text-xl font-semibold tracking-tight">Stocks in the basket</h2>
           <MarketTable quotes={quotes} />
+          <h2 className="mt-8 mb-3 text-xl font-semibold tracking-tight">Dividends and freezes</h2>
+          <StockNewsList news={news} />
         </section>
       </div>
     </>

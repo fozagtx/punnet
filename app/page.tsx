@@ -11,6 +11,7 @@ import { HighlightGrid } from "@/components/ui/highlight-grid"
 import { SharedTooltipAvatars } from "@/components/ui/shared-tooltip-avatars"
 import { ThreeCards, type Card } from "@/components/ui/three-cards"
 import { STOCKS } from "@/lib/stock-list"
+import { getStockNews } from "@/lib/stocks-api"
 import { getQuotes } from "@/lib/stocks"
 
 const cards: Card[] = [
@@ -32,7 +33,8 @@ const cards: Card[] = [
 ]
 
 export default async function Page() {
-  const quotes = await getQuotes()
+  const [quotes, news] = await Promise.all([getQuotes(), getStockNews()])
+  const frozen = news?.filter((n) => n.frozen)
   return (
     <MotionRoot>
       <Nav links={[{ href: "#how", label: "How it works" }, { href: "#money", label: "Your money" }]} />
@@ -66,9 +68,15 @@ export default async function Page() {
             <BentoCard tone="yellow" title="We don't charge a fee" body="You only pay the normal cost of a trade.">
               <p className="font-display text-7xl leading-none font-semibold tracking-tight">$0</p>
             </BentoCard>
-            <BentoCard title="The one catch" body="The company behind a stock token can freeze it. If that happens, you can't swap for the stocks until it is unfrozen." />
+            <BentoCard title="The one catch" body="The company behind a stock token can freeze it. If that happens, you can't swap for the stocks until it is unfrozen.">
+              {frozen && (
+                <p className="w-fit rounded-full bg-main px-4 py-2 font-medium">
+                  {frozen.length === 0 ? "None of the four is frozen right now" : `Frozen right now: ${frozen.map((f) => f.name).join(", ")}`}
+                </p>
+              )}
+            </BentoCard>
             <BentoCard title="Built with" className="lg:col-span-2">
-              <BuiltWith tools={["Base", "Privy", "Chainlink", "Uniswap", "Aerodrome", "OpenZeppelin", "Foundry", "viem"]} />
+              <BuiltWith tools={["Base", "Stocks API", "Privy", "Chainlink", "Uniswap", "Aerodrome", "OpenZeppelin", "viem"]} />
             </BentoCard>
           </Bento>
         </Section>
