@@ -5,9 +5,9 @@ import { Nav } from "@/components/landing/nav"
 import { getQuotes } from "@/lib/stocks"
 
 const steps = [
-  { title: "Mint", body: "Pay USDC and the exact stocks are bought for you. Or bring your own." },
-  { title: "Trade", body: "Buy or sell the token any hour, weekends included." },
-  { title: "Redeem", body: "Hand the token back and receive the stocks inside." },
+  { title: "Buy", body: "Put in $10. It buys about $2.50 of each stock, and you get one token." },
+  { title: "Hold or sell", body: "If the four stocks go up, so does your token. Sell it any time, even on Sunday." },
+  { title: "Take the stocks", body: "Trade the token in and receive the four stocks inside it." },
 ]
 
 const promises = [
@@ -24,7 +24,7 @@ export default async function Page() {
       <main>
         <Hero quotes={quotes} />
         <section id="how" className="mx-auto w-full max-w-[1312px] scroll-mt-8 px-4 py-24 sm:px-6">
-          <h2 className="text-5xl font-semibold sm:text-6xl">In, around, and back out</h2>
+          <h2 className="text-5xl font-semibold sm:text-6xl">How it works</h2>
           <dl className="mt-12 grid border-t border-ink md:grid-cols-3">
             {steps.map((s) => (
               <div key={s.title} className="py-8 max-md:border-b max-md:border-border md:pr-10">

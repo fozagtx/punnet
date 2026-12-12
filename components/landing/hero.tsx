@@ -16,7 +16,7 @@ const stickers: StickerDef[] = [
 
 export function Hero({ quotes }: { quotes: Quote[] | null }) {
   return (
-    <HeroFrame title={["Four stocks,", "one token"]} lede="NVIDIA, Apple, Alphabet and Meta in a token you can swap back for the stocks." stickers={stickers} stage={<MarketTable quotes={quotes} />}>
+    <HeroFrame title={["Four stocks,", "one token"]} lede="Put in $10 and get about $2.50 each of NVIDIA, Apple, Alphabet and Meta." stickers={stickers} stage={<MarketTable quotes={quotes} />}>
       <Link href="/app" className={buttonVariants({ size: "lg" })}>
         Open dashboard
       </Link>

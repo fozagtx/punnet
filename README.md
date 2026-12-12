@@ -1,26 +1,56 @@
 # Punnet
 
-Four tokenized stocks in one token: NVIDIA, Apple, Alphabet and Meta. Hand the token back and you get the stocks inside.
+Punnet is a small index fund you hold in your crypto wallet.
 
-Built for the Programmable Stock Markets track of Base's Stocks Maxxing season.
+You put in $10. It is split across four companies:
 
-> **Status:** the contracts are written and tested, but not deployed to Base Sepolia yet. The app says so wherever it matters. Addresses will be listed here after deployment.
-
-## How it works
-
-Each Punnet token is backed by a fixed amount of four stocks. The amounts are set once, when the contract is deployed.
-
-| Stock | Amount behind one token |
+| Company | Your share of the $10 |
 |---|---|
-| NVDAc | 0.01950 |
-| AAPLc | 0.00736 |
-| GOOGLc | 0.00927 |
-| METAc | 0.00363 |
+| NVIDIA | about $2.50 |
+| Apple | about $2.50 |
+| Alphabet (Google) | about $2.50 |
+| Meta (Facebook) | about $2.50 |
 
-- **Mint with USDC.** A helper contract buys the exact stocks, mints the token and refunds what it didn't spend, in one transaction.
-- **Mint with stocks.** Deposit the four stocks yourself.
-- **Trade.** It is an ordinary ERC-20, so it can trade in a pool at any hour.
-- **Redeem.** Burn the token and receive the stocks.
+You get one token for it, called PUNNET. If NVIDIA goes up 10% and the others don't move, your $10 becomes $10.25.
+
+To get out, you have two choices: sell the token for dollars, or trade it in and receive the four stocks themselves.
+
+## How is it different from a normal index fund?
+
+| | Normal index fund | Punnet |
+|---|---|---|
+| Who runs it | A company | Nobody. The code is fixed and can't be changed |
+| Yearly fee | Yes | None |
+| When you can trade | When the stock market is open | Any time, including weekends |
+| Can you take out the stocks inside? | Usually not | Yes |
+
+## Is this real money?
+
+Not yet. Punnet runs on Base Sepolia, a test network where the money is free and worth nothing.
+
+The stocks are tokenized stocks. These are crypto tokens that follow the price of a real share. Holding one does not make you a shareholder.
+
+## What one token holds
+
+| Stock | Amount inside |
+|---|---|
+| NVIDIA (NVDAc) | 0.01950 |
+| Apple (AAPLc) | 0.00736 |
+| Alphabet (GOOGLc) | 0.00927 |
+| Meta (METAc) | 0.00363 |
+
+These amounts are fixed forever. You can pay with USDC (digital dollars) or put in the four stocks yourself. Because the amounts are fixed, the $2.50 split changes as prices move.
+
+## Contracts on Base Sepolia
+
+| Contract | Address |
+|---|---|
+| Punnet token | [0x7c02Df00ef43a9E66a1B48E011638e39D39F3122](https://sepolia.basescan.org/address/0x7c02Df00ef43a9E66a1B48E011638e39D39F3122) |
+| Buy with USDC | [0xfBf715745fAC2588478fBbFdEdB5fceD5d50d6D8](https://sepolia.basescan.org/address/0xfBf715745fAC2588478fBbFdEdB5fceD5d50d6D8) |
+
+Real transactions: [buying 2 tokens](https://sepolia.basescan.org/tx/0xc49ac222a3dd09f7f21928cb8ccc0f698c606894f0158b16f2765415d9b89763) and [swapping 1 back for the stocks](https://sepolia.basescan.org/tx/0x64c566f9b1fc379d70fef0e73fee90c114e089831a5a17aaa2077c0d79abe509). The rest of the addresses are in [deployments/84532.json](deployments/84532.json).
+
+Built for the Programmable Stock Markets track of Base's Stocks Maxxing contest.
 
 ## What makes it different
 
