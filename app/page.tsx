@@ -2,13 +2,13 @@ import { Check, Hand, Moon, RefreshCw, Scale, ShoppingBasket, Tag, TrendingUp, U
 
 import { Wordmark } from "@/components/brand/mark"
 import { Bento, BentoCard, Section } from "@/components/landing/bento"
+import { BuiltWith } from "@/components/landing/built-with"
 import { Closing } from "@/components/landing/closing"
 import { Hero } from "@/components/landing/hero"
 import { MotionRoot } from "@/components/landing/motion-root"
 import { Nav } from "@/components/landing/nav"
 import { HighlightGrid } from "@/components/ui/highlight-grid"
 import { SharedTooltipAvatars } from "@/components/ui/shared-tooltip-avatars"
-import { StackedLogos } from "@/components/ui/stacked-logos"
 import { ThreeCards, type Card } from "@/components/ui/three-cards"
 import { STOCKS } from "@/lib/stock-list"
 import { getQuotes } from "@/lib/stocks"
@@ -68,7 +68,7 @@ export default async function Page() {
             </BentoCard>
             <BentoCard title="The one catch" body="The company behind a stock token can freeze it. If that happens, you can't swap for the stocks until it is unfrozen." />
             <BentoCard title="Built with" className="lg:col-span-2">
-              <StackedLogos pairs={[["Base", "Privy"], ["Chainlink", "viem"], ["Uniswap", "OpenZeppelin"], ["Aerodrome", "Foundry"]]} />
+              <BuiltWith tools={["Base", "Privy", "Chainlink", "Uniswap", "Aerodrome", "OpenZeppelin", "Foundry", "viem"]} />
             </BentoCard>
           </Bento>
         </Section>
