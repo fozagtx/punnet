@@ -7,9 +7,10 @@ import { Closing } from "@/components/landing/closing"
 import { Hero } from "@/components/landing/hero"
 import { MotionRoot } from "@/components/landing/motion-root"
 import { Nav } from "@/components/landing/nav"
-import { HighlightGrid } from "@/components/ui/highlight-grid"
+import { TokenShow } from "@/components/landing/token-show"
 import { SharedTooltipAvatars } from "@/components/ui/shared-tooltip-avatars"
 import { ThreeCards, type Card } from "@/components/ui/three-cards"
+import { UNITS } from "@/lib/contracts"
 import { STOCKS } from "@/lib/stock-list"
 import { getStockNews } from "@/lib/stocks-api"
 import { getQuotes } from "@/lib/stocks"
@@ -35,33 +36,23 @@ const cards: Card[] = [
 export default async function Page() {
   const [quotes, news] = await Promise.all([getQuotes(), getStockNews()])
   const frozen = news?.filter((n) => n.frozen)
+  // What one token holds, at live pool prices.
+  const inside = quotes && STOCKS.map((s, i) => ({ symbol: s.symbol, name: s.name, units: String(UNITS[i] / 1e8), usd: (quotes.find((q) => q.symbol === s.symbol)!.poolUsd * UNITS[i]) / 1e8 }))
   return (
     <MotionRoot>
-      <Nav links={[{ href: "#how", label: "How it works" }, { href: "#money", label: "Your money" }]} />
+      <Nav links={[{ href: "#inside", label: "What you get" }, { href: "#how", label: "How it works" }, { href: "#money", label: "Your money" }]} />
       <main>
-        <Hero quotes={quotes} />
-        <Section id="how" title="Four stocks. One buy.">
+        <Hero quotes={quotes} inside={inside} />
+        {inside && (
+          <Section id="inside" title="One token. Four stocks.">
+            <TokenShow stocks={inside} />
+          </Section>
+        )}
+        <Section id="how" title="Buy it, hold it, leave any day">
           <ThreeCards cards={cards} />
         </Section>
         <Section id="money" title="Your stocks stay yours">
           <Bento>
-            <BentoCard title="One stock jumps. Your token moves with it." body="You don't have to guess which of the four wins. You already hold all of them." className="lg:col-span-2 lg:row-span-2">
-              <div>
-                <HighlightGrid
-                  className="sm:min-h-[260px]"
-                  rows={[
-                    [
-                      { label: "NVIDIA", text: "Up 10%", value: "$2.75" },
-                      { label: "Apple", text: "No change", value: "$2.50" },
-                      { label: "Alphabet", text: "No change", value: "$2.50" },
-                      { label: "Meta", text: "No change", value: "$2.50" },
-                    ],
-                    [{ label: "Your $10 is now", value: "$10.25" }],
-                  ]}
-                />
-                <p className="mt-4 text-sm text-muted">An example to show the sums, not a prediction. Stocks can also fall.</p>
-              </div>
-            </BentoCard>
             <BentoCard title="We can't touch them" body="Nobody can take your four stocks out or swap them for something else, including us.">
               <SharedTooltipAvatars items={STOCKS.map((s) => ({ name: s.name, image: `/stocks/${s.symbol}.png` }))} />
             </BentoCard>
@@ -75,7 +66,7 @@ export default async function Page() {
                 </p>
               )}
             </BentoCard>
-            <BentoCard title="Built with" className="lg:col-span-2">
+            <BentoCard title="Built with" className="lg:col-span-3">
               <BuiltWith tools={["Base", "Stocks API", "Privy", "Chainlink", "Uniswap", "Aerodrome", "OpenZeppelin", "viem"]} />
             </BentoCard>
           </Bento>

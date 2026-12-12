@@ -1,8 +1,8 @@
 import { CalendarDays, Layers, TrendingUp } from "lucide-react"
 
 import { HeroFrame } from "@/components/landing/hero-frame"
+import { TokenMap, type Inside } from "@/components/landing/token-show"
 import { PanelList, PanelText } from "@/components/ui/staggered-grid"
-import { UNITS } from "@/lib/contracts"
 import { STOCKS } from "@/lib/stock-list"
 import type { Quote } from "@/lib/stocks"
 
@@ -18,7 +18,7 @@ const tiles = [
   [tile("AAPLc"), tile("GOOGLc"), tile("METAc")],
 ]
 
-export function Hero({ quotes }: { quotes: Quote[] | null }) {
+export function Hero({ quotes, inside }: { quotes: Quote[] | null; inside: Inside[] | null }) {
   const price = (symbol: string) => quotes?.find((q) => q.symbol === symbol)?.poolUsd
   return (
     <HeroFrame
@@ -30,13 +30,7 @@ export function Hero({ quotes }: { quotes: Quote[] | null }) {
           title: "Inside one token",
           icon: <Layers />,
           content: (
-            <PanelList
-              title="Inside one token"
-              rows={STOCKS.map((s, i) => {
-                const now = price(s.symbol)
-                return { image: logo(s.symbol), label: s.name, text: `${UNITS[i] / 1e8} of a share token`, value: now ? usd.format((now * UNITS[i]) / 1e8) : "No price" }
-              })}
-            />
+            inside ? <TokenMap stocks={inside} /> : <PanelText title="Inside one token">NVIDIA, Apple, Alphabet and Meta. Prices can&apos;t be read right now.</PanelText>
           ),
         },
         {
