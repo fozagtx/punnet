@@ -108,3 +108,5 @@ set -a; . ./.env; set +a; bun run contracts:test   # contracts, including fork t
 | `scripts/keeper.ts` | Matches test pool prices to mainnet |
 
 The interface components are adapted from [ChogQuest](https://github.com/fozagtx/ChogQuest), an earlier project of mine.
+
+The landing page grids and cards are adapted from [VengeanceUI](https://github.com/Ashutoshx7/VengeanceUI) (MIT).
