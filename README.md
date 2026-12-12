@@ -15,6 +15,8 @@ You get one token for it, called PUNNET. If NVIDIA goes up 10% and the others do
 
 To get out, you have two choices: sell the token for dollars, or trade it in and receive the four stocks themselves.
 
+**Try it:** https://getpunnet.vercel.app
+
 ## How is it different from a normal index fund?
 
 | | Normal index fund | Punnet |
